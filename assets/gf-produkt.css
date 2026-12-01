@@ -62,21 +62,20 @@
   .product-form__submit.button:not([disabled]):hover { translate: 0 -2px; box-shadow: 0 14px 30px -14px rgb(23 51 42 / .55); }
 }
 
-/* Vorteile unter dem Kaufknopf (snippets/gf-produkt-vorteile.liquid) */
+/* Vorteile unter dem Kaufknopf (snippets/gf-produkt-vorteile.liquid): untereinander, eine Zeile je Vorteil */
 .gf-vorteile {
-  list-style: none; margin: 2.4rem 0 0; padding: 0.4rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none; margin: 2.4rem 0 0; padding: 0.4rem 0; display: grid; grid-template-columns: minmax(0, 1fr);
   border-radius: var(--gf-radius-karte); background: var(--gf-salbei);
 }
 .gf-vorteile li {
-  display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem 1.6rem; font-size: 1.4rem; line-height: 2rem; color: var(--gf-graphit);
+  display: flex; align-items: center; gap: 1.4rem; padding: 1.4rem 2rem; font-size: 1.4rem; line-height: 2rem; color: var(--gf-graphit);
 }
-.gf-vorteile li:nth-child(n+3) { border-top: 1px solid var(--gf-linie-dunkel); }
+.gf-vorteile li + li { border-top: 1px solid var(--gf-linie-dunkel); }
 .gf-vorteile svg { flex: none; width: 2.4rem; height: 2.4rem; color: var(--gf-wald); }
 .gf-vorteile strong { display: block; font-weight: 600; color: var(--gf-wald); }
 .gf-vorteile a { color: inherit; text-decoration: none; }
 .gf-vorteile a:hover { text-decoration: underline; text-underline-offset: .3rem; }
-.gf-vorteile li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-@media (width <= 479px) { .gf-vorteile { grid-template-columns: 1fr; } .gf-vorteile li:nth-child(n+2) { border-top: 1px solid var(--gf-linie-dunkel); } }
+@media (width <= 479px) { .gf-vorteile li { padding: 1.3rem 1.6rem; } }
 
 /* Beschreibung: Einleitung etwas groesser, Ja/Nein der Merkmalstabelle als Zeichen (gf-produkt.js) */
 .product__description { font-size: 1.6rem; line-height: 2.6rem; color: var(--gf-graphit); }
