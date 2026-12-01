@@ -137,13 +137,17 @@
 .gf-schichten-punkt {
   position: relative; display: grid; grid-template-columns: 3.2rem 4.4rem minmax(0, 1fr); gap: 1.6rem; align-items: center;
   padding: 1.6rem 1.2rem 1.6rem 0; border-bottom: 1px solid var(--gf-linie-dunkel); cursor: default; outline: none;
-  transition: background-color .4s ease, padding .5s var(--gf-weich);
+  transition: background-color .4s ease;
 }
+/* Einruecken per translate statt padding: die Zeile behaelt ihre Breite, der Text bricht nicht
+   anders um, die Liste wird nicht hoeher und rutscht nicht unter der Maus weg (sonst Flackern) */
+.gf-schichten-punkt > * { transition: translate .5s var(--gf-weich); }
 .gf-schichten-punkt::before {
   content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 3px; border-radius: 3px;
   background: var(--gf-wald); transform: scaleY(0); transition: transform .5s var(--gf-weich);
 }
-.gf-schichten-punkt.ist-aktiv, .gf-schichten-punkt:focus-visible { background: rgb(255 255 255 / .55); padding-left: 1.2rem; }
+.gf-schichten-punkt.ist-aktiv, .gf-schichten-punkt:focus-visible { background: rgb(255 255 255 / .55); }
+.gf-schichten-punkt.ist-aktiv > *, .gf-schichten-punkt:focus-visible > * { translate: 1.2rem 0; }
 .gf-schichten-punkt.ist-aktiv::before, .gf-schichten-punkt:focus-visible::before { transform: scaleY(1); }
 .gf-schichten-nr { font-size: 1.3rem; font-weight: 600; letter-spacing: .08em; color: var(--gf-wald); font-variant-numeric: tabular-nums; }
 .gf-schichten-probe {
@@ -197,13 +201,22 @@
   --dicke: calc(var(--h) / var(--summe) * var(--stapel));
   --z: calc(var(--unter) / var(--summe) * var(--stapel) + var(--j) * var(--abstand) * var(--auf));
   position: absolute; inset: 0; transform-style: preserve-3d;
-  transform: translateZ(calc(var(--z) + var(--heben, 0rem)));
+  transform: translateZ(var(--z));
   transition: transform .7s var(--gf-weich);
   cursor: pointer;
 }
 .gf-lage.ist-aktiv { --heben: calc(1.6rem * var(--auf) + .4rem); }
 
-.gf-f { position: absolute; display: block; backface-visibility: hidden; transition: filter .5s ease; }
+/* Die sichtbaren Flaechen heben sich (translate wirkt vor transform, also entlang der Schicht),
+   die Maus trifft aber nur die unsichtbaren Flaechen .gf-t, die liegen bleiben. Sonst rutscht die
+   aktive Schicht unter der Maus weg, die Nachbarschicht wird aktiv und es flackert hin und her. */
+.gf-f {
+  position: absolute; display: block; backface-visibility: hidden; pointer-events: none;
+  translate: 0 0 var(--heben, 0rem);
+  transition: filter .5s ease, translate .7s var(--gf-weich);
+}
+.gf-f.gf-t { translate: none; background: none; pointer-events: auto; transition: none; }
+.gf-f.gf-t::after { content: none; }
 .gf-f::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .gf-f-oben, .gf-f-unten { inset: 0; background: var(--oben); }
 .gf-f-oben { transform: translateZ(var(--dicke)); }
@@ -232,7 +245,7 @@
 
 /* Hervorheben: die anderen Schichten treten zurueck (Filter auf den Flaechen, nicht auf den
    3D Ebenen, sonst wird der Stapel flach gerechnet) */
-.gf-schichten.hat-aktiv .gf-lage:not(.ist-aktiv) .gf-f { filter: saturate(.25) brightness(1.1); }
+.gf-schichten.hat-aktiv .gf-lage:not(.ist-aktiv) .gf-f:not(.gf-t) { filter: saturate(.25) brightness(1.1); }
 
 /* Materialien: --oben (Draufsicht), --seite (Schnitt), --seite-quer (Schnitt quer) */
 .gf-art-bezug {
