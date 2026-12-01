@@ -138,13 +138,17 @@
 .gf-schichten-punkt {
   position: relative; display: grid; grid-template-columns: 3.2rem 4.4rem minmax(0, 1fr); gap: 1.6rem; align-items: center;
   padding: 1.6rem 1.2rem 1.6rem 0; border-bottom: 1px solid var(--gf-linie-dunkel); cursor: default; outline: none;
-  transition: background-color .4s ease, padding .5s var(--gf-weich);
+  transition: background-color .4s ease;
 }
+/* Einruecken per translate statt padding: die Zeile behaelt ihre Breite, der Text bricht nicht
+   anders um, die Liste wird nicht hoeher und rutscht nicht unter der Maus weg (sonst Flackern) */
+.gf-schichten-punkt > * { transition: translate .5s var(--gf-weich); }
 .gf-schichten-punkt::before {
   content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 3px; border-radius: 3px;
   background: var(--gf-wald); transform: scaleY(0); transition: transform .5s var(--gf-weich);
 }
-.gf-schichten-punkt.ist-aktiv, .gf-schichten-punkt:focus-visible { background: rgb(255 255 255 / .55); padding-left: 1.2rem; }
+.gf-schichten-punkt.ist-aktiv, .gf-schichten-punkt:focus-visible { background: rgb(255 255 255 / .55); }
+.gf-schichten-punkt.ist-aktiv > *, .gf-schichten-punkt:focus-visible > * { translate: 1.2rem 0; }
 .gf-schichten-punkt.ist-aktiv::before, .gf-schichten-punkt:focus-visible::before { transform: scaleY(1); }
 .gf-schichten-nr { font-size: 1.3rem; font-weight: 600; letter-spacing: .08em; color: var(--gf-wald); font-variant-numeric: tabular-nums; }
 .gf-schichten-probe {
